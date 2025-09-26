@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+
+    <div class="container">
+        <h1> MERHABA DÖNDÜ ÇAKAR 💕</h1>
+        <p>Seni çok özledim Uzakta olsak da, sen hep kalbimdesin.</p>
+        <img src="image1.jpg" alt="Us Together">
+
+     <p id="loveDays"></p>
+
+        <button onclick="showLove()">Bana dokun!</button>
+    </div>
+
+    <script>
+        function showLove() {
+            alert("Seni çok seviyorum ❤️ Seni görmeyi sabırsızlıkla bekliyorum!");
+        }
+
+        // Hearts animation
+        const heartsContainer = document.querySelector('.hearts-container');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+    const startDate = new Date("2024-10-03");
+    const today = new Date();
+    const diffTime = today - startDate;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+   document.getElementById('loveDays').innerText = `Seni ${diffDays} gündür seviyorum 💖`;
+
+
+    </script>
+</body>
+</html>
